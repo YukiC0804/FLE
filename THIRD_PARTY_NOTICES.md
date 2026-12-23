@@ -1,6 +1,6 @@
 # Third-party notices
 
-The task structure, grader scripts, format specification, layout template, rubric design and prompts under
+The task structure, format specification, layout template and prompts under
 `public_tasks/costco-valuation-*` are adapted from the `maotai-valuation` public task in
 [MiniMax-AI/Finance-Last-Exam](https://github.com/MiniMax-AI/Finance-Last-Exam), used under this licence:
 

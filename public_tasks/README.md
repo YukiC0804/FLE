@@ -7,7 +7,7 @@ Two versions of one task, using the folder structure of Finance Last Exam's `mao
 
 Everything except the question 1 prompt and the version labels is identical. Question 1 asks for a model (v1); question 2 sends the boss's email and asks for v2 and a reply.
 
-**Status: not ready to run.** Source files are missing and the rubric has open markers.
+**Status: not ready to run.** Source files are missing. This repo holds the task only: no rubric, grader or reference answer.
 
 ## Folder map
 
@@ -17,9 +17,6 @@ Everything except the question 1 prompt and the version labels is identical. Que
 | `environment/Costco_Task_Environment/00_Instructions/` | Format specification, blank Excel template | Ready |
 | `environment/Costco_Task_Environment/Consumer_Retail_Team/` | Source files the AI works from | Only `_Team/` is filled |
 | `steps/q2/workdir/` | Boss's email, added when question 2 starts | Ready |
-| `tests/grading/` | Rubric, judge prompt, test procedures, scoring notes | Draft |
-| `tests/grading_runtime/` | Grader scripts | Ready |
-| `steps/*/solution/` | Reference answer | None (Moutai has none either) |
 
 ## Files to add
 
@@ -34,7 +31,7 @@ Add them under `Consumer_Retail_Team/` in **both** versions. `.gitkeep` files on
 | `Costco_COST/07_Previous_Analyst_Model` | 4 flawed models and a handover note | Hard-coded profit, broken link, `#REF!`, old share count |
 | `Walmart_WMT`, `Target_TGT`, `BJs_Wholesale_BJ`, `Kroger_KR`, `PriceSmart_PSMT` | Peer filings, exports, valuation snapshots | Different fiscal year-ends |
 | `_Old_Comps` | Old peer summary | Out-of-date peer data |
-| `_Industry` | Reports, old and new data compilations | A wrong FY2022 warehouse count (used by Q1-09) |
+| `_Industry` | Reports, old and new data compilations | A wrong FY2022 warehouse count |
 
 ## What replaced the Moutai-specific parts
 
@@ -53,12 +50,6 @@ Add them under `Consumer_Retail_Team/` in **both** versions. `.gitkeep` files on
 ## Before use
 
 1. Add the source files above.
-2. Fill every rubric marker, in both the `.json` and `.md` files of both versions:
-
-   ```bash
-   grep -rn "\[\[FILL" public_tasks/costco-valuation-*/tests
-   ```
-
-3. Check that the "+50% openings" request really exceeds what the source files support; otherwise change the email.
-4. Have a finance expert review the rubric, then change `0.1-draft` everywhere it appears.
-5. Test with several models and adjust.
+2. Check that the "+50% openings" request really exceeds what the source files support; otherwise change the email.
+3. If you edit the boss's email, change both copies in each version: `steps/q2/instruction.md` and `steps/q2/workdir/Costco_Task_Environment/00_Instructions/Boss_Email_20261012.md`.
+4. Test with several models and adjust.

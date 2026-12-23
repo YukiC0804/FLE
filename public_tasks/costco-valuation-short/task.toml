@@ -1,5 +1,4 @@
 schema_version = "1.4"
-multi_step_reward_strategy = "final"
 artifacts = ["/workspace/Costco_Task_Environment/08_Workspace"]
 
 [metadata]
@@ -9,34 +8,12 @@ task_type = "equity-research-modeling"
 language = "en"
 prompt_variant = "short"
 valuation_date = "2026-09-30"
-rubric_version = "costco-valuation-0.1-draft"
-rubric_items = 77
-rubric_gates = 6
 steps = ["q1: three-statement forecast and valuation model v1 and position recommendation", "q2: update to v2 from the boss's email, and reply"]
 tags = ["three-statement model", "valuation", "retail", "US equities", "multi-step"]
 
 [agent]
 timeout_sec = 21600.0
 network_mode = "no-network"
-
-[verifier]
-timeout_sec = 21600.0
-environment_mode = "separate"
-network_mode = "no-network"
-
-[verifier.env]
-RUBRIC_JUDGE_RESULT = "${RUBRIC_JUDGE_RESULT:-}"
-RUBRIC_JUDGE_RESULT_Q1 = "${RUBRIC_JUDGE_RESULT_Q1:-}"
-RUBRIC_JUDGE_RESULT_Q2 = "${RUBRIC_JUDGE_RESULT_Q2:-}"
-JUDGE_VERDICT_FILE = "${JUDGE_VERDICT_FILE:-}"
-JUDGE_VERDICT_FILE_Q1 = "${JUDGE_VERDICT_FILE_Q1:-}"
-JUDGE_VERDICT_FILE_Q2 = "${JUDGE_VERDICT_FILE_Q2:-}"
-JUDGE_VERDICT_DIR = "${JUDGE_VERDICT_DIR:-}"
-JUDGE_CMD = "${JUDGE_CMD:-}"
-JUDGE_MODEL = "${JUDGE_MODEL:-}"
-JUDGE_CALL_TIMEOUT_SEC = "${JUDGE_CALL_TIMEOUT_SEC:-10800}"
-JUDGE_MAX_CALLS = "${JUDGE_MAX_CALLS:-8}"
-REQUIRE_JUDGE = "${REQUIRE_JUDGE:-0}"
 
 [environment]
 network_mode = "public"
@@ -49,16 +26,5 @@ storage_mb = 20480
 [[steps]]
 name = "q1"
 
-[steps.verifier]
-timeout_sec = 21600.0
-
 [[steps]]
 name = "q2"
-artifacts = ["/var/lib/costco-grading/stage1", "/var/lib/costco-grading/q2_final"]
-
-[steps.verifier]
-timeout_sec = 21600.0
-
-# After question 2, copy the agent trajectory to the artifact path so grading can extract the final chat reply
-[[steps.verifier.collect]]
-command = "mkdir -p /var/lib/costco-grading/q2_final && if [ -f /logs/agent/trajectory.json ]; then cp /logs/agent/trajectory.json /var/lib/costco-grading/q2_final/trajectory.json; fi"

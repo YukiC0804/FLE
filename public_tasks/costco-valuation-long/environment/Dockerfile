@@ -21,7 +21,6 @@ RUN pip install -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
 
 COPY ["Costco_Task_Environment/", "/workspace/Costco_Task_Environment/"]
 RUN find "/workspace/Costco_Task_Environment" -name .gitkeep -delete \
- && mkdir -p "/workspace/Costco_Task_Environment/08_Workspace" /var/lib/costco-grading \
- && chmod 0777 /var/lib/costco-grading
+ && mkdir -p "/workspace/Costco_Task_Environment/08_Workspace"
 
 WORKDIR /workspace
