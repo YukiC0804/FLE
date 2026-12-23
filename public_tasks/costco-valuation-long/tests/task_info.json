@@ -1,0 +1,5 @@
+{
+  "task": "costco-valuation-long",
+  "prompt_variant": "long",
+  "rubric_version": "costco-valuation-0.1-draft"
+}
